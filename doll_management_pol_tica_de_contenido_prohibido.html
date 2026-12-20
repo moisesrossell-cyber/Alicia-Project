@@ -1,0 +1,270 @@
+<!-- Borrador base. Debe revisarse con un abogado antes de publicar. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Política de Contenido Prohibido | Doll Management</title>
+  <meta name="description" content="Política de cero contenido para adultos (+18), prohibición absoluta de menores, canal de reportes y consecuencias en Doll Management LLC." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #141414;
+      --bg-dark: #222222;
+      --bg-light: #FFFFFF;
+      --bg-neutral: #F5F5F5;
+      --text-dark: #222222;
+      --text-gray: #595959;
+      --text-light: #F5F5F5;
+      --accent-purple: #5312D5;
+      --accent-purple-light: #C7B2FF;
+      --border-light: rgba(34, 34, 34, 0.09);
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.06);
+      --shadow-nav: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --font-sans: "Barlow", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --container-max: 1120px;
+      --gutter: 20px;
+    }
+
+    @media (min-width: 768px) {
+      :root { --gutter: 32px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-dark);
+      background-color: var(--bg-neutral);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :focus-visible { outline: 3px solid var(--accent-purple); outline-offset: 3px; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Navbar flotante negra */
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px var(--gutter) 0; pointer-events: none; }
+    .navbar-float {
+      pointer-events: auto;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      background-color: rgba(14, 14, 14, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-nav);
+      padding: 9px 10px 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-logo-wrap { display: inline-flex; align-items: center; text-decoration: none; background: transparent; padding: 4px 0; flex-shrink: 0; }
+    .brand-logo-wrap img { height: 24px; width: auto; object-fit: contain; }
+    @media (min-width: 640px) { .brand-logo-wrap img { height: 30px; } }
+    .brand-logo-fallback { color: #FFFFFF; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .nav-links a { font-size: 14px; font-weight: 500; color: rgba(245, 245, 245, 0.84); text-decoration: none; white-space: nowrap; transition: color 180ms ease; }
+    .nav-links a:hover { color: #FFFFFF; }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 7px 7px 7px 16px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(34, 34, 34, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+    }
+    .btn-dark:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.28); transform: scale(1.02); }
+    .btn-arrow { width: 28px; height: 28px; border-radius: var(--radius-pill); background-color: #FFFFFF; color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Hero documental */
+    .doc-hero { background-color: var(--bg-deep); color: var(--text-light); padding: 118px 0 48px; border-bottom: 1px solid var(--border-dark); }
+    .doc-eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-purple-light); margin-bottom: 10px; }
+    .doc-hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: #FFFFFF; }
+    .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
+    .doc-lead { margin: 0; max-width: 65ch; font-size: 17px; color: rgba(245, 245, 245, 0.8); }
+
+    /* Layout documental */
+    .doc-layout { display: grid; grid-template-columns: 1fr; gap: 28px; padding: 36px 0 72px; align-items: start; }
+    @media (min-width: 900px) { .doc-layout { grid-template-columns: 260px 1fr; gap: 40px; padding: 48px 0 84px; } }
+
+    .toc-card { background-color: var(--bg-light); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-subtle); }
+    @media (min-width: 900px) { .toc-card { position: sticky; top: 96px; } }
+    .toc-title { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-purple); }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .toc-list a { font-size: 14px; font-weight: 500; color: var(--text-gray); text-decoration: none; line-height: 1.35; transition: color 180ms ease; }
+    .toc-list a:hover { color: var(--text-dark); text-decoration: underline; }
+
+    .doc-body {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-subtle);
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 768px) { .doc-body { padding: 40px 44px; } }
+    .doc-body section { scroll-margin-top: 104px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+    .doc-body section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .doc-body h2 { margin: 0 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-dark); line-height: 1.25; }
+    .doc-body p { margin: 0 0 12px; color: var(--text-gray); }
+    .doc-body p:last-child { margin-bottom: 0; }
+    .doc-body ul { margin: 0 0 12px; padding-left: 20px; color: var(--text-gray); display: grid; gap: 8px; }
+    .doc-body strong { color: var(--text-dark); }
+    .doc-body a { color: var(--accent-purple); font-weight: 600; text-decoration: underline; }
+
+    .info-box {
+      background-color: var(--bg-neutral);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-purple);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+
+    /* Footer */
+    .site-footer { background-color: #1A1A1A; border-top: 1px solid var(--border-dark); color: var(--text-light); padding: 48px 0; text-align: center; }
+    .footer-logo { height: 38px; width: auto; margin: 0 auto 20px; opacity: 0.72; filter: grayscale(1); }
+    .footer-nav { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+    .footer-nav a { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245, 245, 245, 0.72); text-decoration: none; }
+    .footer-nav a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-ccpa { display: inline-block; margin: 2px 0 18px; font-size: 12px; font-weight: 600; color: rgba(245, 245, 245, 0.65); text-decoration: underline; }
+    .footer-ccpa:hover { color: #FFFFFF; }
+    .footer-bottom { margin: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(245, 245, 245, 0.45); }
+    .footer-bottom a { color: rgba(245, 245, 245, 0.75); text-decoration: none; }
+    .footer-bottom a:hover { color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar-float" aria-label="Navegación principal">
+      <a href="index.html" class="brand-logo-wrap" aria-label="Doll Management - Inicio">
+        <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Doll Management" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+        <span class="brand-logo-fallback" style="display:none;">Doll Management</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#como-funciona">Cómo funciona</a>
+        <a href="index.html#ingresos">Pagos</a>
+        <a href="index.html#preguntas">Preguntas</a>
+      </div>
+      <a href="https://www.dollmanagement.com/apply" class="btn-dark">
+        <span>Aplicar</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <span class="doc-eyebrow">Documento legal &middot; Actualizado diciembre 2026</span>
+      <h1>Contenido <span class="serif-accent">Prohibido</span></h1>
+      <p class="doc-lead">Tolerancia cero hacia el contenido para adultos (+18), menores de edad, suplantación de identidad y cualquier uso ilícito.</p>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="toc-card" aria-label="Índice del documento">
+      <p class="toc-title">Índice</p>
+      <ul class="toc-list">
+        <li><a href="#cero-adultos">1. Cero contenido +18</a></li>
+        <li><a href="#menores">2. Prohibición de menores</a></li>
+        <li><a href="#otras">3. Otras prohibiciones</a></li>
+        <li><a href="#reportar">4. Cómo reportar</a></li>
+        <li><a href="#consecuencias">5. Consecuencias</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <section id="cero-adultos">
+        <h2>1. Cero contenido para adultos (+18)</h2>
+        <div class="info-box">
+          <p><strong>Declaración expresa:</strong> El sitio web de <strong>Doll Management LLC</strong> y el programa que operamos en la app de citas internacional <strong>no contienen ni admiten material para adultos</strong>. Quedan prohibidos los desnudos, la ropa interior sugerente, el contenido sexual o explícito y cualquier material +18.</p>
+        </div>
+        <p>Las fotografías admitidas para los perfiles gestionados corresponden únicamente a retratos cotidianos y naturales, acordes con un perfil de citas convencional.</p>
+      </section>
+
+      <section id="menores">
+        <h2>2. Prohibición absoluta de menores de edad</h2>
+        <p>Está terminantemente prohibido el registro, representación o envío de imágenes de personas <strong>menores de 18 años</strong>. Toda titular debe completar nuestro proceso seguro de verificación de ID para confirmar su identidad y mayoría de edad.</p>
+        <p>Si detectamos cualquier intento de registrar a una menor o de utilizar la imagen de una menor, la solicitud se rechaza de inmediato, el perfil se cancela permanentemente y se realiza el reporte correspondiente cuando proceda.</p>
+      </section>
+
+      <section id="otras">
+        <h2>3. Otras prohibiciones estrictas</h2>
+        <ul>
+          <li><strong>Suplantación de identidad:</strong> aplicar con datos falsos, documentos alterados o en nombre de otra persona.</li>
+          <li><strong>Uso no autorizado de imágenes:</strong> enviar o publicar fotografías de terceros sin consentimiento expreso.</li>
+          <li><strong>Contenido dañino o ilegal:</strong> violencia, incitación al odio, acoso, fraude o cualquier actividad ilícita.</li>
+          <li><strong>Servicios prohibidos:</strong> oferta de servicios sexuales o usos distintos de los permitidos en nuestros términos y condiciones transparentes.</li>
+          <li><strong>Información engañosa:</strong> prometer cifras fijas de ingresos, bonos distintos del oficial o cobros falsos a nombre de Doll Management.</li>
+        </ul>
+      </section>
+
+      <section id="reportar">
+        <h2>4. Cómo reportar una violación</h2>
+        <p>Si observas cualquier contenido o conducta que incumpla esta política, escríbenos de inmediato a <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a> o por nuestro canal oficial en <a href="https://wa.me/message/HJHVWG7LEVAHL1" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        <ul>
+          <li>Incluye una descripción clara del caso, enlace o referencia del perfil (si aplica) y cualquier respaldo disponible.</li>
+          <li>Revisamos cada reporte dejando constancia interna y podemos aplicar advertencia, suspensión preventiva, cancelación del perfil o terminación inmediata según la gravedad.</li>
+        </ul>
+      </section>
+
+      <section id="consecuencias">
+        <h2>5. Consecuencias</h2>
+        <p>Cualquier incumplimiento genera el retiro inmediato del perfil, el cierre de la cuenta conforme a nuestros términos y condiciones transparentes y la pérdida de cualquier bono o comisión pendiente cuando la falta sea grave.</p>
+        <p>En casos de fraude grave, suplantación de identidad o sospecha de explotación de menores, Doll Management LLC cooperará plenamente con las plataformas y autoridades competentes.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Doll Management" class="footer-logo" onerror="this.style.display='none';" />
+      <ul class="footer-nav">
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="terminos.html">Términos</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="contenido-prohibido.html">Contenido prohibido</a></li>
+        <li><a href="pagos-y-reembolsos.html">Pagos y reembolsos</a></li>
+        <li><a href="https://wa.me/message/HJHVWG7LEVAHL1" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <a href="privacidad.html#derechos" class="footer-ccpa">Do Not Sell or Share My Personal Information</a>
+      <p class="footer-bottom">&copy; 2026 Doll Management LLC. Todos los derechos reservados. &middot; <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

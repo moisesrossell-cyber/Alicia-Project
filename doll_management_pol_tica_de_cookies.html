@@ -1,0 +1,462 @@
+<!-- Borrador base. Debe revisarse con un abogado antes de publicar. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Política de Cookies | Doll Management</title>
+  <meta name="description" content="Política de cookies, clasificación, enlaces de terceros y panel de preferencias de consentimiento de Doll Management LLC." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #141414;
+      --bg-dark: #222222;
+      --bg-light: #FFFFFF;
+      --bg-neutral: #F5F5F5;
+      --text-dark: #222222;
+      --text-gray: #595959;
+      --text-light: #F5F5F5;
+      --accent-purple: #5312D5;
+      --accent-purple-soft: rgba(83, 18, 213, 0.08);
+      --accent-purple-light: #C7B2FF;
+      --border-light: rgba(34, 34, 34, 0.09);
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.06);
+      --shadow-nav: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --font-sans: "Barlow", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --container-max: 1120px;
+      --gutter: 20px;
+    }
+
+    @media (min-width: 768px) {
+      :root { --gutter: 32px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-dark);
+      background-color: var(--bg-neutral);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :focus-visible { outline: 3px solid var(--accent-purple); outline-offset: 3px; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* Navbar flotante negra */
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px var(--gutter) 0; pointer-events: none; }
+    .navbar-float {
+      pointer-events: auto;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      background-color: rgba(14, 14, 14, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-nav);
+      padding: 9px 10px 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-logo-wrap { display: inline-flex; align-items: center; text-decoration: none; background: transparent; padding: 4px 0; flex-shrink: 0; }
+    .brand-logo-wrap img { height: 24px; width: auto; object-fit: contain; }
+    @media (min-width: 640px) { .brand-logo-wrap img { height: 30px; } }
+    .brand-logo-fallback { color: #FFFFFF; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .nav-links a { font-size: 14px; font-weight: 500; color: rgba(245, 245, 245, 0.84); text-decoration: none; white-space: nowrap; transition: color 180ms ease; }
+    .nav-links a:hover { color: #FFFFFF; }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 7px 7px 7px 16px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(34, 34, 34, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+    }
+    .btn-dark:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.28); transform: scale(1.02); }
+    .btn-arrow { width: 28px; height: 28px; border-radius: var(--radius-pill); background-color: #FFFFFF; color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Hero documental */
+    .doc-hero { background-color: var(--bg-deep); color: var(--text-light); padding: 118px 0 48px; border-bottom: 1px solid var(--border-dark); }
+    .doc-eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-purple-light); margin-bottom: 10px; }
+    .doc-hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: #FFFFFF; }
+    .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
+    .doc-lead { margin: 0; max-width: 65ch; font-size: 17px; color: rgba(245, 245, 245, 0.8); }
+
+    /* Layout documental */
+    .doc-layout { display: grid; grid-template-columns: 1fr; gap: 28px; padding: 36px 0 72px; align-items: start; }
+    @media (min-width: 900px) { .doc-layout { grid-template-columns: 260px 1fr; gap: 40px; padding: 48px 0 84px; } }
+
+    .toc-card { background-color: var(--bg-light); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-subtle); }
+    @media (min-width: 900px) { .toc-card { position: sticky; top: 96px; } }
+    .toc-title { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-purple); }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .toc-list a { font-size: 14px; font-weight: 500; color: var(--text-gray); text-decoration: none; line-height: 1.35; transition: color 180ms ease; }
+    .toc-list a:hover { color: var(--text-dark); text-decoration: underline; }
+
+    .doc-body {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-subtle);
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    @media (min-width: 768px) { .doc-body { padding: 40px 44px; } }
+    .doc-body section { scroll-margin-top: 104px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+    .doc-body section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .doc-body h2 { margin: 0 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-dark); line-height: 1.25; }
+    .doc-body p { margin: 0 0 12px; color: var(--text-gray); }
+    .doc-body p:last-child { margin-bottom: 0; }
+    .doc-body ul { margin: 0 0 12px; padding-left: 20px; color: var(--text-gray); display: grid; gap: 8px; }
+    .doc-body strong { color: var(--text-dark); }
+    .doc-body a { color: var(--accent-purple); font-weight: 600; text-decoration: underline; }
+
+    /* Tabla responsiva de cookies */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+    }
+    .cookie-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .cookie-table th,
+    .cookie-table td { padding: 13px 15px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.5; }
+    .cookie-table th { background-color: var(--bg-neutral); color: var(--text-dark); font-weight: 700; white-space: nowrap; }
+    .cookie-table tr:last-child td { border-bottom: 0; }
+    .cookie-table td { color: var(--text-gray); }
+
+    /* Panel interactivo de preferencias */
+    .pref-panel {
+      background-color: var(--bg-neutral);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 14px;
+    }
+    .pref-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .pref-item input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--accent-purple); flex-shrink: 0; cursor: pointer; }
+    .pref-item strong { display: block; font-size: 15px; color: var(--text-dark); margin-bottom: 2px; }
+    .pref-item span { display: block; font-size: 13px; line-height: 1.45; color: var(--text-gray); }
+
+    .pref-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) {
+      .pref-actions { grid-template-columns: repeat(3, 1fr); }
+    }
+    .pref-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--bg-dark);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .pref-btn:hover { background-color: var(--bg-dark); color: #FFFFFF; }
+
+    .pref-status {
+      margin: 14px 0 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-purple-soft);
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer { background-color: #1A1A1A; border-top: 1px solid var(--border-dark); color: var(--text-light); padding: 48px 0; text-align: center; }
+    .footer-logo { height: 38px; width: auto; margin: 0 auto 20px; opacity: 0.72; filter: grayscale(1); }
+    .footer-nav { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+    .footer-nav a { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245, 245, 245, 0.72); text-decoration: none; }
+    .footer-nav a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-ccpa { display: inline-block; margin: 2px 0 18px; font-size: 12px; font-weight: 600; color: rgba(245, 245, 245, 0.65); text-decoration: underline; }
+    .footer-ccpa:hover { color: #FFFFFF; }
+    .footer-bottom { margin: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(245, 245, 245, 0.45); }
+    .footer-bottom a { color: rgba(245, 245, 245, 0.75); text-decoration: none; }
+    .footer-bottom a:hover { color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar-float" aria-label="Navegación principal">
+      <a href="index.html" class="brand-logo-wrap" aria-label="Doll Management - Inicio">
+        <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Doll Management" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+        <span class="brand-logo-fallback" style="display:none;">Doll Management</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#como-funciona">Cómo funciona</a>
+        <a href="index.html#ingresos">Pagos</a>
+        <a href="index.html#preguntas">Preguntas</a>
+      </div>
+      <a href="https://www.dollmanagement.com/apply" class="btn-dark">
+        <span>Aplicar</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <span class="doc-eyebrow">Documento legal &middot; Actualizado diciembre 2026</span>
+      <h1>Política de <span class="serif-accent">Cookies</span></h1>
+      <p class="doc-lead">Qué cookies y tecnologías de rastreo usamos, con qué finalidad y cómo puedes aceptarlas, rechazarlas o ajustarlas cuando quieras.</p>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="toc-card" aria-label="Índice del documento">
+      <p class="toc-title">Índice</p>
+      <ul class="toc-list">
+        <li><a href="#que-son">1. Qué son las cookies</a></li>
+        <li><a href="#clasificacion">2. Clasificación y duración</a></li>
+        <li><a href="#control">3. Base legal y control</a></li>
+        <li><a href="#preferencias">4. Gestionar preferencias</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <section id="que-son">
+        <h2>1. Qué son las cookies</h2>
+        <p>Las cookies y tecnologías de almacenamiento local son pequeños archivos que tu navegador guarda cuando visitas un sitio web. En <strong>Doll Management LLC</strong> las utilizamos para asegurar el funcionamiento básico del sitio, recordar tus preferencias de privacidad y, únicamente si nos otorgas tu consentimiento explícito, medir el rendimiento agregado de nuestras campañas.</p>
+      </section>
+
+      <section id="clasificacion">
+        <h2>2. Clasificación, finalidad y duración</h2>
+        <div class="table-wrap">
+          <table class="cookie-table">
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Origen</th>
+                <th>Finalidad</th>
+                <th>Duración aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Necesarias</strong></td>
+                <td>Propias</td>
+                <td>Seguridad básica, persistencia de sesión y almacenamiento de tu elección de consentimiento de cookies.</td>
+                <td>Sesión / hasta 180 días</td>
+              </tr>
+              <tr>
+                <td><strong>Analíticas</strong></td>
+                <td>Terceros (Google Analytics 4)</td>
+                <td>Medir de forma agregada el tráfico y rendimiento del sitio para mejorar la experiencia. Solo se cargan si lo autorizas. Consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.</td>
+                <td>Según configuración del proveedor</td>
+              </tr>
+              <tr>
+                <td><strong>Publicidad y atribución</strong></td>
+                <td>Terceros (Meta Pixel)</td>
+                <td>Medir la atribución y eficacia de campañas publicitarias con datos pseudonimizados. Solo se cargan si lo autorizas. Consulta la <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Política de Privacidad de Meta</a>.</td>
+                <td>Según configuración del proveedor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="control">
+        <h2>3. Base legal y control desde el navegador</h2>
+        <p>La base legal para activar cookies analíticas y de publicidad es tu <strong>consentimiento previo e informado</strong>. Las cookies estrictamente necesarias operan por interés legítimo en la seguridad y el funcionamiento técnico del sitio. Ningún script de analítica o marketing se activa en la landing principal antes de que lo autorices.</p>
+        <p>Además del panel inferior, puedes bloquear o eliminar cookies en cualquier momento desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox o Edge). Para dudas adicionales escríbenos a <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a>.</p>
+      </section>
+
+      <section id="preferencias">
+        <h2>4. Gestionar tus preferencias en este dispositivo</h2>
+        <p>Tu elección se guarda localmente y se comparte con la página principal de Doll Management durante 180 días. Puedes modificarla cuando lo desees.</p>
+
+        <div class="pref-panel">
+          <div class="pref-item">
+            <input type="checkbox" checked disabled aria-label="Cookies necesarias siempre activas" />
+            <div>
+              <strong>Necesarias (siempre activas)</strong>
+              <span>Imprescindibles para recordar tu elección de privacidad y proteger la navegación básica.</span>
+            </div>
+          </div>
+
+          <label class="pref-item" for="ck-analytics">
+            <input type="checkbox" id="ck-analytics" />
+            <div>
+              <strong>Analíticas</strong>
+              <span>Permiten medir estadísticas agregadas de uso y rendimiento del sitio.</span>
+            </div>
+          </label>
+
+          <label class="pref-item" for="ck-marketing">
+            <input type="checkbox" id="ck-marketing" />
+            <div>
+              <strong>Publicidad y atribución</strong>
+              <span>Permiten medir el rendimiento de campañas publicitarias en plataformas de terceros.</span>
+            </div>
+          </label>
+
+          <div class="pref-actions">
+            <button type="button" class="pref-btn" id="btn-accept-all">Aceptar todas</button>
+            <button type="button" class="pref-btn" id="btn-necessary-only">Solo necesarias</button>
+            <button type="button" class="pref-btn" id="btn-save-selection">Guardar selección</button>
+          </div>
+
+          <p class="pref-status" id="cookie-status" role="status" aria-live="polite">Cargando tus preferencias actuales...</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Doll Management" class="footer-logo" onerror="this.style.display='none';" />
+      <ul class="footer-nav">
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="terminos.html">Términos</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="contenido-prohibido.html">Contenido prohibido</a></li>
+        <li><a href="pagos-y-reembolsos.html">Pagos y reembolsos</a></li>
+        <li><a href="https://wa.me/message/HJHVWG7LEVAHL1" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <a href="privacidad.html#derechos" class="footer-ccpa">Do Not Sell or Share My Personal Information</a>
+      <p class="footer-bottom">&copy; 2026 Doll Management LLC. Todos los derechos reservados. &middot; <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CONSENT_KEY = 'doll_cookie_consent_v1';
+      var CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000;
+
+      var cbAnalytics = document.getElementById('ck-analytics');
+      var cbMarketing = document.getElementById('ck-marketing');
+      var statusEl = document.getElementById('cookie-status');
+      var btnAll = document.getElementById('btn-accept-all');
+      var btnNecessary = document.getElementById('btn-necessary-only');
+      var btnSave = document.getElementById('btn-save-selection');
+
+      function readConsent() {
+        try {
+          var raw = window.localStorage.getItem(CONSENT_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || Date.now() - parsed.ts > CONSENT_TTL_MS) return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function describeConsent(consent) {
+        if (!consent) {
+          return 'Estado actual: aún no has guardado una preferencia (solo cookies necesarias activas por defecto).';
+        }
+        var active = ['necesarias'];
+        if (consent.analytics) active.push('analíticas');
+        if (consent.marketing) active.push('publicidad');
+        return 'Preferencia guardada: ' + active.join(', ') + '.';
+      }
+
+      function saveConsent(analytics, marketing) {
+        var record = {
+          necessary: true,
+          analytics: !!analytics,
+          marketing: !!marketing,
+          ts: Date.now()
+        };
+        if (cbAnalytics) cbAnalytics.checked = record.analytics;
+        if (cbMarketing) cbMarketing.checked = record.marketing;
+        try {
+          window.localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+          if (statusEl) statusEl.textContent = describeConsent(record);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = 'Tu navegador bloqueó el almacenamiento local, por lo que no se pudo guardar la preferencia.';
+        }
+      }
+
+      var current = readConsent();
+      if (cbAnalytics) cbAnalytics.checked = !!(current && current.analytics);
+      if (cbMarketing) cbMarketing.checked = !!(current && current.marketing);
+      if (statusEl) statusEl.textContent = describeConsent(current);
+
+      if (btnAll) {
+        btnAll.addEventListener('click', function () {
+          saveConsent(true, true);
+        });
+      }
+      if (btnNecessary) {
+        btnNecessary.addEventListener('click', function () {
+          saveConsent(false, false);
+        });
+      }
+      if (btnSave) {
+        btnSave.addEventListener('click', function () {
+          saveConsent(
+            cbAnalytics ? cbAnalytics.checked : false,
+            cbMarketing ? cbMarketing.checked : false
+          );
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

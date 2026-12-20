@@ -1,0 +1,259 @@
+<!-- Borrador base. Debe revisarse con un abogado antes de publicar. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Términos y Condiciones | Doll Management</title>
+  <meta name="description" content="Términos y condiciones transparentes del programa de Doll Management LLC: bono de 50 USD vía Binance, 50% obsequios, 10% suscripciones y control total del Dashboard." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #141414;
+      --bg-dark: #222222;
+      --bg-light: #FFFFFF;
+      --bg-neutral: #F5F5F5;
+      --text-dark: #222222;
+      --text-gray: #595959;
+      --text-light: #F5F5F5;
+      --accent-purple: #5312D5;
+      --accent-purple-light: #C7B2FF;
+      --border-light: rgba(34, 34, 34, 0.09);
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.06);
+      --shadow-nav: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --font-sans: "Barlow", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --container-max: 1120px;
+      --gutter: 20px;
+    }
+
+    @media (min-width: 768px) {
+      :root { --gutter: 32px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-dark);
+      background-color: var(--bg-neutral);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :focus-visible { outline: 3px solid var(--accent-purple); outline-offset: 3px; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--gutter); }
+
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px var(--gutter) 0; pointer-events: none; }
+    .navbar-float {
+      pointer-events: auto; max-width: var(--container-max); margin: 0 auto;
+      background-color: rgba(14, 14, 14, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-md); box-shadow: var(--shadow-nav);
+      padding: 9px 10px 9px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand-logo-wrap { display: inline-flex; align-items: center; text-decoration: none; background: transparent; padding: 4px 0; flex-shrink: 0; }
+    .brand-logo-wrap img { height: 24px; width: auto; object-fit: contain; }
+    @media (min-width: 640px) { .brand-logo-wrap img { height: 30px; } }
+    .brand-logo-fallback { color: #FFFFFF; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; }
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .nav-links a { font-size: 14px; font-weight: 500; color: rgba(245, 245, 245, 0.84); text-decoration: none; white-space: nowrap; transition: color 180ms ease; }
+    .nav-links a:hover { color: #FFFFFF; }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 44px; padding: 7px 7px 7px 16px; border-radius: var(--radius-sm);
+      background-color: rgba(34, 34, 34, 0.94); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+    }
+    .btn-dark:hover { background-color: #303030; border-color: rgba(255, 255, 255, 0.28); transform: scale(1.02); }
+    .btn-arrow { width: 28px; height: 28px; border-radius: var(--radius-pill); background-color: #FFFFFF; color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center; }
+
+    .doc-hero { background-color: var(--bg-deep); color: var(--text-light); padding: 118px 0 48px; border-bottom: 1px solid var(--border-dark); }
+    .doc-eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-purple-light); margin-bottom: 10px; }
+    .doc-hero h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: #FFFFFF; }
+    .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
+    .doc-lead { margin: 0; max-width: 65ch; font-size: 17px; color: rgba(245, 245, 245, 0.8); }
+
+    .doc-layout { display: grid; grid-template-columns: 1fr; gap: 28px; padding: 36px 0 72px; align-items: start; }
+    @media (min-width: 900px) { .doc-layout { grid-template-columns: 260px 1fr; gap: 40px; padding: 48px 0 84px; } }
+    .toc-card { background-color: var(--bg-light); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-subtle); }
+    @media (min-width: 900px) { .toc-card { position: sticky; top: 96px; } }
+    .toc-title { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-purple); }
+    .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .toc-list a { font-size: 14px; font-weight: 500; color: var(--text-gray); text-decoration: none; line-height: 1.35; }
+    .toc-list a:hover { color: var(--text-dark); text-decoration: underline; }
+
+    .doc-body { background-color: var(--bg-light); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 24px 20px; box-shadow: var(--shadow-subtle); overflow-wrap: break-word; }
+    @media (min-width: 768px) { .doc-body { padding: 40px 44px; } }
+    .doc-body section { scroll-margin-top: 104px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+    .doc-body section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .doc-body h2 { margin: 0 0 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-dark); line-height: 1.25; }
+    .doc-body p { margin: 0 0 12px; color: var(--text-gray); }
+    .doc-body p:last-child { margin-bottom: 0; }
+    .doc-body ul { margin: 0 0 12px; padding-left: 20px; color: var(--text-gray); display: grid; gap: 8px; }
+    .doc-body strong { color: var(--text-dark); }
+    .doc-body a { color: var(--accent-purple); font-weight: 600; text-decoration: underline; }
+    .info-box { background-color: var(--bg-neutral); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-purple); border-radius: var(--radius-sm); padding: 16px 20px; margin: 14px 0; }
+
+    .site-footer { background-color: #1A1A1A; border-top: 1px solid var(--border-dark); color: var(--text-light); padding: 48px 0; text-align: center; }
+    .footer-logo { height: 38px; width: auto; margin: 0 auto 20px; opacity: 0.72; filter: grayscale(1); }
+    .footer-nav { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+    .footer-nav a { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245, 245, 245, 0.72); text-decoration: none; }
+    .footer-nav a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-ccpa { display: inline-block; margin: 2px 0 18px; font-size: 12px; font-weight: 600; color: rgba(245, 245, 245, 0.65); text-decoration: underline; }
+    .footer-ccpa:hover { color: #FFFFFF; }
+    .footer-bottom { margin: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(245, 245, 245, 0.45); }
+    .footer-bottom a { color: rgba(245, 245, 245, 0.75); text-decoration: none; }
+    .footer-bottom a:hover { color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar-float" aria-label="Navegación principal">
+      <a href="index.html" class="brand-logo-wrap" aria-label="Doll Management - Inicio">
+        <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Doll Management" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+        <span class="brand-logo-fallback" style="display:none;">Doll Management</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#como-funciona">Cómo funciona</a>
+        <a href="index.html#ingresos">Pagos</a>
+        <a href="index.html#preguntas">Preguntas</a>
+      </div>
+      <a href="https://www.dollmanagement.com/apply" class="btn-dark">
+        <span>Aplicar</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <span class="doc-eyebrow">Documento legal &middot; Actualizado diciembre 2026</span>
+      <h1>Términos y <span class="serif-accent">Condiciones</span></h1>
+      <p class="doc-lead">Reglas del programa, funcionamiento del servicio, bono único de bienvenida, esquema de porcentajes y control de tu perfil.</p>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="toc-card" aria-label="Índice del documento">
+      <p class="toc-title">Índice</p>
+      <ul class="toc-list">
+        <li><a href="#objeto">1. Objeto y aceptación</a></li>
+        <li><a href="#requisitos">2. Requisitos para aplicar</a></li>
+        <li><a href="#funcionamiento">3. Cómo funciona el servicio</a></li>
+        <li><a href="#bono">4. Bono de 50 USD</a></li>
+        <li><a href="#relacion">5. Relación y referidos</a></li>
+        <li><a href="#ingresos">6. Porcentajes e ingresos</a></li>
+        <li><a href="#obligaciones">7. Obligaciones y prohibiciones</a></li>
+        <li><a href="#propiedad">8. Propiedad intelectual y DMCA</a></li>
+        <li><a href="#responsabilidad">9. Responsabilidad y cierre</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-body">
+      <section id="objeto">
+        <h2>1. Objeto y aceptación</h2>
+        <p>Estos Términos y Condiciones regulan el uso del sitio web de <strong>Doll Management LLC</strong> y las bases generales del programa de representación y gestión de perfiles para mujeres en toda Latinoamérica. Navegar en este sitio o enviar una solicitud implica aceptar estos términos y condiciones transparentes.</p>
+      </section>
+
+      <section id="requisitos">
+        <h2>2. Requisitos para aplicar</h2>
+        <ul>
+          <li>Ser mujer, <strong>mayor de 18 años</strong> (el enfoque principal de campaña es de 30 a 80 años) y residir en Latinoamérica.</li>
+          <li>Usar identidad real y completar nuestro proceso seguro de verificación de ID con un documento oficial vigente.</li>
+          <li>Contar con un número de WhatsApp activo y una cuenta de <strong>Binance</strong> a nombre de la titular para cobros.</li>
+          <li>Está estrictamente prohibido aplicar en nombre de terceros, suplantar identidades o enviar datos falsos.</li>
+        </ul>
+      </section>
+
+      <section id="funcionamiento">
+        <h2>3. Cómo funciona el servicio</h2>
+        <div class="info-box">
+          <p><strong>Declaración expresa de gestión:</strong> La agencia crea y administra el perfil en una app de citas internacional <strong>sin contenido +18</strong> con autorización de la titular; la titular tiene <strong>control total de su Dashboard privado</strong> (con información del perfil, fotos y ganancias) y <strong>puede eliminar su perfil cuando lo desee</strong>; y <strong>las conversaciones con los usuarios de la app las atiende el equipo de la agencia, no la titular</strong>.</p>
+        </div>
+      </section>
+
+      <section id="bono">
+        <h2>4. Bono de bienvenida (50 USD vía Binance)</h2>
+        <ul>
+          <li><strong>Monto y frecuencia:</strong> bono único de <strong>50 USD</strong> por persona aprobada. No se repite mensualmente.</li>
+          <li><strong>Requisitos:</strong> completar el registro, aprobar la verificación de ID y tener el perfil creado y aprobado.</li>
+          <li><strong>Medio y plazo de pago:</strong> vía <strong>Binance</strong>, en un plazo de <strong>hasta 5 días después de haber creado y aprobado el perfil</strong>.</li>
+          <li><strong>Naturaleza:</strong> es un incentivo único por completar el registro. No constituye un salario ni un anticipo de ganancias.</li>
+          <li><strong>Causales de pérdida del bono:</strong> datos falsos, suplantación de identidad, registro duplicado, perfil ya existente en la plataforma o incumplimiento grave de las reglas de la app.</li>
+        </ul>
+      </section>
+
+      <section id="relacion">
+        <h2>5. Naturaleza de la relación y programa de referidos</h2>
+        <p>La relación entre la titular del perfil, eventuales referidores autorizados por escrito y Doll Management LLC es de <strong>naturaleza exclusivamente civil y comercial</strong>, regida por estos términos y condiciones transparentes. No existe relación laboral, salario garantizado, subordinación ni horario obligatorio; cada parte actúa con autonomía.</p>
+        <p>En caso de participar en un programa de referidos o agencias colaboradoras, las condiciones, validación de aprobaciones y comisiones se rigen por las reglas publicadas y autorizadas por escrito por Doll Management LLC. Queda prohibido prometer a las postulantes montos de pago o bonos distintos de los aprobados. Cualquier fraude o dato falso anula la comisión.</p>
+      </section>
+
+      <section id="ingresos">
+        <h2>6. Esquema de porcentajes y descargo de ingresos</h2>
+        <p>Conforme a estos términos y condiciones transparentes, antes de publicar el perfil quedan establecidos los siguientes porcentajes:</p>
+        <ul>
+          <li><strong>50% de los obsequios</strong> recibidos en el perfil (ganancia principal).</li>
+          <li><strong>10% de las comisiones mensuales de suscripción</strong> generadas por el perfil.</li>
+        </ul>
+        <p>Las comisiones se liquidan por <strong>Binance</strong> durante los <strong>primeros 3 a 5 días de cada mes</strong>, correspondientes a todo lo generado durante el mes anterior (por ejemplo, lo generado en enero se cobra en los primeros 3 a 5 días de febrero). Los montos finales dependen del comportamiento de los usuarios de la plataforma, del tiempo que el perfil lleve activo y de las reglas de la propia app. Doll Management LLC no garantiza una cifra fija de dinero al mes.</p>
+      </section>
+
+      <section id="obligaciones">
+        <h2>7. Obligaciones y prohibiciones</h2>
+        <ul>
+          <li><strong>Obligaciones:</strong> proporcionar identidad veraz, autorizar el uso de su imagen para el perfil y mantener actualizados sus datos de cobro en Binance.</li>
+          <li><strong>Prohibiciones:</strong> contenido para adultos (+18), suplantación de identidad, uso de fotos de terceros sin autorización, promesas falsas a postulantes y cualquier uso ilícito o contrario a las reglas de la plataforma.</li>
+        </ul>
+      </section>
+
+      <section id="propiedad">
+        <h2>8. Propiedad intelectual y DMCA (Safe Harbor)</h2>
+        <p>Los textos, diseño, marcas y estructura de esta web pertenecen a Doll Management LLC. El uso de la imagen de la titular se limita al perfil autorizado y no se publica en redes sociales ni publicidad sin su permiso por escrito.</p>
+        <p>Si consideras que algún material infringe derechos de autor, envía un aviso formal de retiro (DMCA Takedown Notice) a nuestro agente designado en <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a>.</p>
+      </section>
+
+      <section id="responsabilidad">
+        <h2>9. Limitación de responsabilidad, cambios y terminación</h2>
+        <p>Este sitio se ofrece “tal cual”. Doll Management LLC no responde por interrupciones, cambios de políticas o decisiones unilaterales de la plataforma de terceros. Tienes control total desde tu Dashboard privado y puedes eliminar tu perfil cuando lo desees, sin penalidades ocultas.</p>
+        <p>Podemos actualizar estos términos publicando la nueva versión en esta misma página. Para dudas escríbenos a <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Doll Management" class="footer-logo" onerror="this.style.display='none';" />
+      <ul class="footer-nav">
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="terminos.html">Términos</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="contenido-prohibido.html">Contenido prohibido</a></li>
+        <li><a href="pagos-y-reembolsos.html">Pagos y reembolsos</a></li>
+        <li><a href="https://wa.me/message/HJHVWG7LEVAHL1" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <a href="privacidad.html#derechos" class="footer-ccpa">Do Not Sell or Share My Personal Information</a>
+      <p class="footer-bottom">&copy; 2026 Doll Management LLC. Todos los derechos reservados. &middot; <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
