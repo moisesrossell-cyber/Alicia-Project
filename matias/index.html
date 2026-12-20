@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Doll Management | Premium Agency</title>
+  <meta name="description" content="Únete a nuestra red exclusiva. El modelo de negocio de gestión privada que transformará tus ingresos." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" href="favicon.png?v=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #141414;
+      --bg-dark: #222222;
+      --bg-light: #FFFFFF;
+      --bg-neutral: #F5F5F5;
+      --text-dark: #222222;
+      --text-gray: #595959;
+      --text-light: #F5F5F5;
+      --accent-purple: #5312D5;
+      --border-light: rgba(34, 34, 34, 0.10);
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --font-sans: "Barlow", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-deep);
+      color: var(--text-light);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Fondo ambiental con video sincronizado */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: var(--bg-dark);
+    }
+
+    .bg-video-wrap video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 180vw;
+      height: 180vh;
+      transform: translate(-50%, -50%);
+      opacity: 0.36;
+      filter: blur(28px);
+      object-fit: cover;
+    }
+
+    /* Botón flotante superior derecho */
+    .floating-apply {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 6px 6px 6px 14px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(34, 34, 34, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+    }
+
+    @media (min-width: 480px) {
+      .floating-apply {
+        top: 16px;
+        right: 16px;
+        min-height: 44px;
+        padding: 7px 7px 7px 16px;
+        font-size: 14px;
+      }
+    }
+
+    .floating-apply:hover {
+      background-color: #000000;
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: scale(1.02);
+    }
+
+    .floating-apply-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 200ms ease;
+    }
+
+    .floating-apply:hover .floating-apply-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* Age Gate */
+    .age-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(20, 20, 20, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .age-card {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius-md);
+      padding: 28px 20px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    @media (min-width: 480px) {
+      .age-card {
+        padding: 36px 28px;
+      }
+    }
+
+    .age-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-neutral);
+      border: 1px solid #E5E7EB;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .age-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text-dark);
+    }
+
+    .age-title span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15em;
+    }
+
+    .age-text {
+      margin: 0 0 26px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-gray);
+    }
+
+    .age-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .age-btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 180ms ease;
+    }
+
+    .age-btn-primary:hover {
+      background-color: #000000;
+    }
+
+    .age-btn-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .age-btn-secondary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #D1D5DB;
+      background-color: #FFFFFF;
+      color: var(--text-gray);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .age-btn-secondary:hover {
+      background-color: var(--bg-neutral);
+      color: var(--text-dark);
+    }
+
+    .age-foot {
+      margin: 20px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(89, 89, 89, 0.78);
+    }
+
+    /* Estructura principal VSL */
+    .vsl-page {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      transition: filter 400ms ease;
+    }
+
+    .vsl-page.blur-content {
+      filter: blur(12px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .vsl-main {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 16px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .vsl-main {
+        padding: 96px 16px 64px;
+      }
+    }
+
+    .hero-head {
+      width: 100%;
+      max-width: 1120px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+    }
+
+    .hero-head h1 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: clamp(32px, 6.8vw, 78px);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .serif-line {
+      margin: 6px 0 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(38px, 7.6vw, 84px);
+      line-height: 0.96;
+      color: #FFFFFF;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: clamp(16px, 2vw, 18px);
+      color: rgba(245, 245, 245, 0.88);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+      max-width: 52ch;
+    }
+
+    /* Reproductor principal */
+    .video-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-shell video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .video-shell video::-webkit-media-controls {
+      display: none !important;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      transition: background-color 200ms ease;
+    }
+
+    .play-overlay:hover {
+      background-color: rgba(0, 0, 0, 0.14);
+    }
+
+    .play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px 12px 12px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: clamp(14px, 3vw, 16px);
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 200ms ease;
+    }
+
+    .play-overlay:hover .play-pill {
+      transform: scale(1.03);
+    }
+
+    .play-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bloque de registro */
+    .register-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 32px;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background-color: rgba(20, 20, 20, 0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .lock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .lock-overlay p {
+      margin: 0 0 12px;
+      font-size: clamp(15px, 3.8vw, 17px);
+      font-weight: 600;
+      color: #FFFFFF;
+      max-width: 36ch;
+      letter-spacing: -0.01em;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .register-card {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      transition: opacity 400ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .register-card {
+        padding: 36px;
+      }
+    }
+
+    .register-card.is-locked {
+      opacity: 0.55;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cta-register {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .cta-register:hover:not(:disabled) {
+      background-color: #000000;
+      transform: scale(1.01);
+    }
+
+    .cta-register:disabled {
+      background-color: #E5E7EB;
+      color: var(--text-gray);
+      cursor: not-allowed;
+    }
+
+    .cta-arrow-light {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta-hint {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--text-gray);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .checks {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid #E5E7EB;
+      display: grid;
+      gap: 14px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-gray);
+      cursor: pointer;
+    }
+
+    .check-label input {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--bg-dark);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-label strong {
+      color: var(--text-dark);
+    }
+
+    .check-label a {
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Footer legal */
+    .vsl-footer {
+      position: relative;
+      z-index: 2;
+      background-color: #1A1A1A;
+      border-top: 1px solid var(--border-dark);
+      padding: 56px 16px 64px;
+      text-align: center;
+      color: var(--text-light);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      height: 44px;
+      width: auto;
+      margin: 0 auto 24px;
+      opacity: 0.72;
+      filter: grayscale(1);
+    }
+
+    .footer-nav {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+    }
+
+    .footer-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 245, 0.72);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .footer-nav a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-ccpa {
+      display: inline-block;
+      margin: 4px 0 24px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(245, 245, 245, 0.65);
+      text-decoration: underline;
+      text-decoration-color: rgba(245, 245, 245, 0.3);
+    }
+
+    .footer-ccpa:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-legal {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(245, 245, 245, 0.52);
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-legal p {
+      margin: 0;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 245, 0.45);
+    }
+
+    .footer-copy a {
+      color: rgba(245, 245, 245, 0.75);
+      text-decoration: none;
+    }
+
+    .footer-copy a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Banner de cookies */
+    .cookie-bar {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      border: 1px solid #E5E7EB;
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .cookie-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+    }
+
+    .cookie-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .cookie-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-neutral);
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cookie-content p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-gray);
+    }
+
+    .cookie-title {
+      margin: 0 0 2px !important;
+      font-weight: 600;
+      color: var(--text-dark) !important;
+    }
+
+    .cookie-content a {
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .cookie-btn {
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 180ms ease;
+    }
+
+    .cookie-btn:hover {
+      background-color: #000000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video ambiental sincronizado -->
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video id="bg-video" muted loop playsinline preload="auto">
+      <source src="https://pub-c87f0e975c6440f09b2a0b52ff33f76d.r2.dev/copy_87A0C2E5-40A6-47FD-A664-06245CC80786.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Botón flotante directo al formulario -->
+  <a href="https://form.jotform.com/263531249703052" class="floating-apply">
+    <span>Aplicar ahora</span>
+    <span class="floating-apply-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+    </span>
+  </a>
+
+  <!-- Age Gate -->
+  <div id="age-overlay" class="age-overlay" role="dialog" aria-labelledby="age-gate-title" aria-modal="true" hidden>
+    <div class="age-card">
+      <div class="age-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+      </div>
+      <h2 id="age-gate-title" class="age-title">Acceso <span>Profesional</span></h2>
+      <p class="age-text">
+        Doll Management ofrece servicios de representación de marca personal y marketing digital. Debes tener al menos 18 años de edad para acceder a este sitio y evaluar nuestras oportunidades de gestión privada.
+      </p>
+      <div class="age-actions">
+        <button type="button" id="btn-accept-age" class="age-btn-primary">
+          <span>Sí, tengo más de 18 años</span>
+          <span class="age-btn-circle" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </span>
+        </button>
+        <a href="https://google.com" class="age-btn-secondary">Soy menor de edad (Salir)</a>
+      </div>
+      <p class="age-foot">Operado por Doll Management LLC</p>
+    </div>
+  </div>
+
+  <!-- Contenido VSL -->
+  <div id="vsl-page" class="vsl-page">
+    <main class="vsl-main">
+      <div class="hero-head">
+        <span class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Gestión Privada &amp; Representación</span>
+        </span>
+        <h1>El modelo de negocio</h1>
+        <p class="serif-line">que te cambiará la vida</p>
+        <p class="hero-sub">(y no, no es venta de contenido tradicional)</p>
+      </div>
+
+      <!-- Reproductor principal -->
+      <div class="video-shell">
+        <video id="main-video" playsinline preload="auto" aria-label="Video explicativo del modelo de negocio">
+          <source src="https://pub-c87f0e975c6440f09b2a0b52ff33f76d.r2.dev/copy_87A0C2E5-40A6-47FD-A664-06245CC80786.mp4" type="video/mp4" />
+          Tu navegador no soporta la etiqueta de video.
+        </video>
+
+        <div id="play-overlay" class="play-overlay" role="button" tabindex="0" aria-label="Reproducir video">
+          <div class="play-pill">
+            <span class="play-icon-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </span>
+            <span>Ver presentación privada</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de registro con bloqueo de 30s -->
+      <div id="seccion-registro" class="register-wrap">
+        <div id="lock-overlay" class="lock-overlay">
+          <div class="lock-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <p>Mira los primeros 30 segundos del video para desbloquear el registro.</p>
+          <span id="lock-countdown" class="lock-badge">Se desbloquea en 30s</span>
+        </div>
+
+        <div id="register-card" class="register-card is-locked">
+          <button type="button" id="btn-register" class="cta-register" disabled>
+            <span>¡Quiero registrarme!</span>
+            <span id="reg-arrow" class="cta-arrow-light" hidden aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <svg id="reg-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.65;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </button>
+          <p id="cta-hint" class="cta-hint">Selecciona las dos casillas legales debajo para habilitar el botón de registro.</p>
+
+          <div class="checks">
+            <label class="check-label">
+              <input type="checkbox" id="legal-check-1" />
+              <span>Declaro bajo protesta de decir verdad que soy <strong>mayor de 18 años</strong>. Entiendo que trabajamos con verificación de ID para confirmar mi mayoría de edad bajo términos y condiciones transparentes.</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="legal-check-2" />
+              <span>Autorizo explícitamente a Doll Management LLC a procesar mis datos de contacto para fines de reclutamiento, aceptando el <a href="privacidad.html">Aviso de Privacidad</a> y los <a href="terminos.html">Términos y Condiciones</a>.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer legal con redirección externa -->
+    <footer class="vsl-footer">
+      <div class="footer-inner">
+        <img src="https://raw.githubusercontent.com/moisesrossell-cyber/Alicia-Project/79310490f8e91a6f4c255418cc3bd8e18c14d3ca/Logo.png" alt="Logotipo oficial de Doll Management" class="footer-logo" onerror="this.style.display='none';" />
+
+        <nav aria-label="Enlaces legales">
+          <ul class="footer-nav">
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="terminos.html">Términos</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contenido-prohibido.html">Contenido prohibido</a></li>
+            <li><a href="pagos-y-reembolsos.html">Pagos y reembolsos</a></li>
+          </ul>
+        </nav>
+
+        <a href="privacidad.html#derechos" class="footer-ccpa">Do Not Sell or Share My Personal Information</a>
+
+        <div class="footer-legal">
+          <p><strong>Aviso de Cumplimiento Legal (18+):</strong> Este sitio web y los servicios de representación están estrictamente limitados a profesionales adultos que consienten. Doll Management tiene una política de tolerancia cero hacia cualquier actividad ilícita o explotación. Todo talento pasa por un proceso seguro de verificación de ID.</p>
+          <p><strong>18 U.S.C. 2257 Exemption Statement:</strong> Doll Management LLC actúa exclusivamente como una agencia de representación y marketing digital. No somos productores de contenido. Todos los registros requeridos por normativas aplicables son mantenidos directamente por las plataformas de monetización de terceros donde los talentos alojan su perfil.</p>
+        </div>
+
+        <p class="footer-copy">&copy; 2026 Doll Management LLC. Todos los derechos reservados. &middot; <a href="mailto:legal@dollmanagement.com">legal@dollmanagement.com</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Banner de cookies -->
+  <div id="cookie-bar" class="cookie-bar" role="alert" aria-live="polite" hidden>
+    <div class="cookie-content">
+      <div class="cookie-icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      </div>
+      <div>
+        <p class="cookie-title">Privacidad y Rastreo de Datos</p>
+        <p>Utilizamos cookies esenciales y píxeles de seguimiento para medir el rendimiento de nuestras campañas y ofrecerte una experiencia segura. Al continuar, otorgas tu consentimiento explícito. <a href="cookies.html">Saber más</a>.</p>
+      </div>
+    </div>
+    <button type="button" id="btn-accept-cookies" class="cookie-btn">Aceptar Cookies</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var JOTFORM_URL = 'https://form.jotform.com/263531249703052';
+      var UNLOCK_SECONDS = 30;
+      var SYNC_TOLERANCE = 0.15;
+
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (err) {}
+      }
+
+      var ageOverlay = document.getElementById('age-overlay');
+      var btnAcceptAge = document.getElementById('btn-accept-age');
+      var vslPage = document.getElementById('vsl-page');
+      var mainVideo = document.getElementById('main-video');
+      var bgVideo = document.getElementById('bg-video');
+      var playOverlay = document.getElementById('play-overlay');
+      var lockOverlay = document.getElementById('lock-overlay');
+      var lockCountdown = document.getElementById('lock-countdown');
+      var registerCard = document.getElementById('register-card');
+      var btnRegister = document.getElementById('btn-register');
+      var regArrow = document.getElementById('reg-arrow');
+      var regLock = document.getElementById('reg-lock');
+      var ctaHint = document.getElementById('cta-hint');
+      var check1 = document.getElementById('legal-check-1');
+      var check2 = document.getElementById('legal-check-2');
+      var cookieBar = document.getElementById('cookie-bar');
+      var btnAcceptCookies = document.getElementById('btn-accept-cookies');
+
+      var ageVerified = safeGet('doll_ageVerified') === 'true';
+      var cookiesAccepted = safeGet('doll_cookiesAccepted') === 'true';
+      var videoFinished = false;
+
+      function syncAgeUI() {
+        if (ageOverlay) ageOverlay.hidden = ageVerified;
+        if (vslPage) vslPage.classList.toggle('blur-content', !ageVerified);
+        document.body.classList.toggle('no-scroll', !ageVerified);
+      }
+
+      function syncCookieUI() {
+        if (cookieBar) cookieBar.hidden = cookiesAccepted;
+      }
+
+      function updateRegisterState() {
+        var canSubmit = videoFinished && !!(check1 && check1.checked) && !!(check2 && check2.checked);
+        if (btnRegister) btnRegister.disabled = !canSubmit;
+        if (regArrow) regArrow.hidden = !canSubmit;
+        if (regLock) regLock.hidden = canSubmit;
+        if (ctaHint) ctaHint.hidden = canSubmit;
+      }
+
+      function pauseSynced() {
+        if (mainVideo) mainVideo.pause();
+        if (bgVideo) bgVideo.pause();
+        if (playOverlay) playOverlay.hidden = false;
+      }
+
+      function playSynced() {
+        if (!ageVerified || !mainVideo) return;
+        var p = mainVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            if (playOverlay) playOverlay.hidden = true;
+            if (bgVideo) {
+              if (Math.abs(bgVideo.currentTime - mainVideo.currentTime) > SYNC_TOLERANCE) {
+                bgVideo.currentTime = mainVideo.currentTime;
+              }
+              bgVideo.play().catch(function () {});
+            }
+          }).catch(function () {
+            pauseSynced();
+          });
+        }
+      }
+
+      function togglePlay() {
+        if (!ageVerified || !mainVideo) return;
+        if (mainVideo.paused) {
+          playSynced();
+        } else {
+          pauseSynced();
+        }
+      }
+
+      if (mainVideo) mainVideo.pause();
+      if (bgVideo) bgVideo.pause();
+      syncAgeUI();
+      syncCookieUI();
+      updateRegisterState();
+
+      if (btnAcceptAge) {
+        btnAcceptAge.addEventListener('click', function () {
+          safeSet('doll_ageVerified', 'true');
+          ageVerified = true;
+          syncAgeUI();
+          playSynced();
+        });
+      }
+
+      if (btnAcceptCookies) {
+        btnAcceptCookies.addEventListener('click', function () {
+          safeSet('doll_cookiesAccepted', 'true');
+          cookiesAccepted = true;
+          syncCookieUI();
+        });
+      }
+
+      if (playOverlay) {
+        playOverlay.addEventListener('click', togglePlay);
+        playOverlay.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            togglePlay();
+          }
+        });
+      }
+
+      if (mainVideo) {
+        mainVideo.addEventListener('click', togglePlay);
+
+        mainVideo.addEventListener('play', function () {
+          if (!ageVerified) {
+            pauseSynced();
+            return;
+          }
+          if (playOverlay) playOverlay.hidden = true;
+          if (bgVideo) {
+            if (Math.abs(bgVideo.currentTime - mainVideo.currentTime) > SYNC_TOLERANCE) {
+              bgVideo.currentTime = mainVideo.currentTime;
+            }
+            bgVideo.play().catch(function () {});
+          }
+        });
+
+        mainVideo.addEventListener('pause', function () {
+          if (bgVideo) bgVideo.pause();
+          if (playOverlay) playOverlay.hidden = false;
+        });
+
+        mainVideo.addEventListener('ended', function () {
+          if (bgVideo) bgVideo.pause();
+          if (playOverlay) playOverlay.hidden = false;
+        });
+
+        mainVideo.addEventListener('seeking', function () {
+          if (bgVideo) bgVideo.currentTime = mainVideo.currentTime;
+        });
+
+        mainVideo.addEventListener('timeupdate', function () {
+          if (bgVideo) {
+            if (mainVideo.paused && !bgVideo.paused) bgVideo.pause();
+            if (Math.abs(bgVideo.currentTime - mainVideo.currentTime) > SYNC_TOLERANCE) {
+              bgVideo.currentTime = mainVideo.currentTime;
+            }
+          }
+
+          var remaining = Math.max(0, Math.ceil(UNLOCK_SECONDS - mainVideo.currentTime));
+          if (lockCountdown) {
+            lockCountdown.textContent = remaining > 0 ? 'Se desbloquea en ' + remaining + 's' : 'Desbloqueando...';
+          }
+
+          if (mainVideo.currentTime >= UNLOCK_SECONDS && !videoFinished) {
+            videoFinished = true;
+            if (lockOverlay) lockOverlay.hidden = true;
+            if (registerCard) registerCard.classList.remove('is-locked');
+            updateRegisterState();
+          }
+        });
+      }
+
+      if (check1) check1.addEventListener('change', updateRegisterState);
+      if (check2) check2.addEventListener('change', updateRegisterState);
+
+      if (btnRegister) {
+        btnRegister.addEventListener('click', function () {
+          if (btnRegister.disabled) return;
+          window.location.href = JOTFORM_URL;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
